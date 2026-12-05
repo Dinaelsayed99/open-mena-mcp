@@ -7,10 +7,12 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "mcp-aladhan": "./dist/index.js"
+    "mcp-aladhan": "./dist/bin.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE",
+    "README.md"
   ],
   "publishConfig": {
     "access": "public"
@@ -28,11 +30,26 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
     "@open-mena-mcp/core": "workspace:*",
-    "zod": "^3.24.1"
+    "zod": "^3.25.0"
   },
   "devDependencies": {
     "@types/node": "^22.7.4",
     "typescript": "^5.6.3",
     "vitest": "^4.1.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dinaelsayed99/open-mena-mcp.git",
+    "directory": "packages/mcp-aladhan"
+  },
+  "homepage": "https://github.com/Dinaelsayed99/open-mena-mcp/tree/main/packages/mcp-aladhan#readme",
+  "bugs": {
+    "url": "https://github.com/Dinaelsayed99/open-mena-mcp/issues"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
   }
 }

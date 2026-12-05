@@ -30,7 +30,7 @@ Shapes relied on (all confirmed live against the API on 2026-12-05):
 ```bash
 pnpm install
 pnpm build
-node packages/mcp-aladhan/dist/index.js
+node packages/mcp-aladhan/dist/bin.js
 ```
 
 Claude Desktop config:
@@ -40,7 +40,7 @@ Claude Desktop config:
   "mcpServers": {
     "aladhan": {
       "command": "node",
-      "args": ["/absolute/path/to/open-mena-mcp/packages/mcp-aladhan/dist/index.js"]
+      "args": ["/absolute/path/to/open-mena-mcp/packages/mcp-aladhan/dist/bin.js"]
     }
   }
 }

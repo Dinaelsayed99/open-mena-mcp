@@ -7,10 +7,12 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "mcp-arabic-tools": "./dist/index.js"
+    "mcp-arabic-tools": "./dist/bin.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE",
+    "README.md"
   ],
   "engines": {
     "node": ">=20"
@@ -33,11 +35,21 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
     "@open-mena-mcp/core": "workspace:*",
-    "zod": "^3.24.1"
+    "zod": "^3.25.0"
   },
   "devDependencies": {
     "@types/node": "^22.7.4",
     "typescript": "^5.6.3",
     "vitest": "^4.1.12"
+  },
+  "homepage": "https://github.com/Dinaelsayed99/open-mena-mcp/tree/main/packages/mcp-arabic-tools#readme",
+  "bugs": {
+    "url": "https://github.com/Dinaelsayed99/open-mena-mcp/issues"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
   }
 }

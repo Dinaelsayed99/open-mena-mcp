@@ -171,7 +171,7 @@ describe(`${SERVER_NAME} over MCP`, () => {
   });
 });
 
-const distEntry = fileURLToPath(new URL("../dist/index.js", import.meta.url));
+const distEntry = fileURLToPath(new URL("../dist/bin.js", import.meta.url));
 
 describe.skipIf(!existsSync(distEntry))("stdio transport", () => {
   it("completes an initialize handshake and lists the tools over a real child process", async () => {

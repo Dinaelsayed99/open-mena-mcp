@@ -61,7 +61,7 @@ claude mcp add bosta -e BOSTA_API_KEY=your-api-key -- npx -y @open-mena-mcp/bost
 ```bash
 pnpm install
 pnpm --filter @open-mena-mcp/bosta build
-BOSTA_API_KEY=your-api-key node packages/mcp-bosta/dist/index.js
+BOSTA_API_KEY=your-api-key node packages/mcp-bosta/dist/bin.js
 ```
 
 ## Endpoint verification

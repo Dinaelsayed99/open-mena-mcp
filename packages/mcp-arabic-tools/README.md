@@ -122,10 +122,10 @@ claude mcp add arabic-tools -- npx -y @open-mena-mcp/arabic-tools
 ```bash
 pnpm install
 pnpm --filter @open-mena-mcp/arabic-tools build
-node packages/mcp-arabic-tools/dist/index.js
+node packages/mcp-arabic-tools/dist/bin.js
 ```
 
-Point a client at that path with the same `mcpServers` block, using `"command": "node"` and `"args": ["/absolute/path/to/packages/mcp-arabic-tools/dist/index.js"]`.
+Point a client at that path with the same `mcpServers` block, using `"command": "node"` and `"args": ["/absolute/path/to/packages/mcp-arabic-tools/dist/bin.js"]`.
 
 ## Develop
 
@@ -136,7 +136,7 @@ pnpm --filter @open-mena-mcp/arabic-tools lint
 pnpm --filter @open-mena-mcp/arabic-tools test
 ```
 
-The test suite has 58 tests: unit tests for each text module, an MCP protocol handshake over the SDK's in-memory transport, and a real stdio handshake that spawns `dist/index.js` when a build is present. No test makes a network call.
+The test suite has 58 tests: unit tests for each text module, an MCP protocol handshake over the SDK's in-memory transport, and a real stdio handshake that spawns `dist/bin.js` when a build is present. No test makes a network call.
 
 `LOG_LEVEL=debug` turns on debug logging. Logs go to stderr so stdout stays clean for the stdio transport.
 

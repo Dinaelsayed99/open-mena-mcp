@@ -74,11 +74,11 @@ Then point the config at the built servers (replace `/absolute/path/to/open-mena
   "mcpServers": {
     "arabic-tools": {
       "command": "node",
-      "args": ["/absolute/path/to/open-mena-mcp/packages/mcp-arabic-tools/dist/index.js"]
+      "args": ["/absolute/path/to/open-mena-mcp/packages/mcp-arabic-tools/dist/bin.js"]
     },
     "aladhan": {
       "command": "node",
-      "args": ["/absolute/path/to/open-mena-mcp/packages/mcp-aladhan/dist/index.js"]
+      "args": ["/absolute/path/to/open-mena-mcp/packages/mcp-aladhan/dist/bin.js"]
     }
   }
 }
@@ -96,8 +96,8 @@ claude mcp add arabic-tools -- npx -y @open-mena-mcp/arabic-tools
 claude mcp add aladhan -- npx -y @open-mena-mcp/aladhan
 
 # From-source form (works before npm publish)
-claude mcp add arabic-tools -- node /absolute/path/to/open-mena-mcp/packages/mcp-arabic-tools/dist/index.js
-claude mcp add aladhan -- node /absolute/path/to/open-mena-mcp/packages/mcp-aladhan/dist/index.js
+claude mcp add arabic-tools -- node /absolute/path/to/open-mena-mcp/packages/mcp-arabic-tools/dist/bin.js
+claude mcp add aladhan -- node /absolute/path/to/open-mena-mcp/packages/mcp-aladhan/dist/bin.js
 ```
 
 Verify with:
@@ -139,7 +139,7 @@ All Aladhan calls go to the official public API at `https://api.aladhan.com/v1` 
 | `npx` reports the package was not found              | The Phase 2 npm publish hasn't landed yet — use [Option B (from source)](#option-b-run-from-source) until it does.                                                                                     |
 | `node: command not found` / `npx: command not found` | Node.js isn't installed or isn't on your PATH. Install Node 20+ from <https://nodejs.org> and restart your terminal, then restart Claude Desktop.                                                      |
 | Config file has a JSON error                         | Validate the file at <https://jsonlint.com> — a missing comma or trailing comma is the usual culprit. The file must be valid JSON.                                                                     |
-| "Server disconnected" / tools time out               | For the from-source form, make sure you ran `pnpm build` and the `dist/index.js` path in your config matches your checkout. Rebuild and restart Claude Desktop.                                        |
+| "Server disconnected" / tools time out               | For the from-source form, make sure you ran `pnpm build` and the `dist/bin.js` path in your config matches your checkout. Rebuild and restart Claude Desktop.                                          |
 | Prayer times look wrong for my city                  | Pass the city **and** country (e.g. city `Cairo`, country `Egypt`), or use coordinates. Calculation method defaults follow the Aladhan API; see <https://aladhan.com/calculation-methods>.             |
 | Tools work in Claude Desktop but not Claude Code     | Run `claude mcp list` to confirm the server is registered, and `claude mcp get <name>` to inspect its command. Re-add it with the exact command above if it differs.                                   |
 | Still stuck                                          | Open an issue at <https://github.com/Dinaelsayed99/open-mena-mcp/issues> with your OS, Node version (`node --version`), and the config entry you used (never paste secrets — these servers need none). |

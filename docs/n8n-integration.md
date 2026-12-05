@@ -132,16 +132,16 @@ pnpm build
 Then point each supergateway at the built server instead of the npm package (replace `/absolute/path/to/open-mena-mcp` with your real checkout path, and keep the same ports):
 
 ```bash
-npx -y supergateway --stdio "node /absolute/path/to/open-mena-mcp/packages/mcp-arabic-tools/dist/index.js" \
+npx -y supergateway --stdio "node /absolute/path/to/open-mena-mcp/packages/mcp-arabic-tools/dist/bin.js" \
   --port 8001 --baseUrl http://localhost:8001 --ssePath /sse --messagePath /message
 
-npx -y supergateway --stdio "node /absolute/path/to/open-mena-mcp/packages/mcp-aladhan/dist/index.js" \
+npx -y supergateway --stdio "node /absolute/path/to/open-mena-mcp/packages/mcp-aladhan/dist/bin.js" \
   --port 8002 --baseUrl http://localhost:8002 --ssePath /sse --messagePath /message
 
-MOYASAR_SECRET_KEY=sk_live_... npx -y supergateway --stdio "node /absolute/path/to/open-mena-mcp/packages/mcp-moyasar/dist/index.js" \
+MOYASAR_SECRET_KEY=sk_live_... npx -y supergateway --stdio "node /absolute/path/to/open-mena-mcp/packages/mcp-moyasar/dist/bin.js" \
   --port 8003 --baseUrl http://localhost:8003 --ssePath /sse --messagePath /message
 
-BOSTA_API_KEY=... npx -y supergateway --stdio "node /absolute/path/to/open-mena-mcp/packages/mcp-bosta/dist/index.js" \
+BOSTA_API_KEY=... npx -y supergateway --stdio "node /absolute/path/to/open-mena-mcp/packages/mcp-bosta/dist/bin.js" \
   --port 8004 --baseUrl http://localhost:8004 --ssePath /sse --messagePath /message
 ```
 
@@ -298,7 +298,7 @@ Never invent an amount, a due date, or a payment link.
 | MCP Client Tool reports the SSE endpoint is unreachable  | The supergateway for that server isn't running, or n8n can't reach it. Check the gateway process is up and the port matches the table in [Option A](#option-a--install-from-npm-recommended). If n8n runs in Docker and the gateway is on the host, use `http://host.docker.internal:<port>/sse` (or the host's LAN address) instead of `localhost` — `localhost` inside the n8n container is the container itself. |
 | `npx` reports the package was not found                  | The Phase 3 npm publish hasn't landed yet — use [Option B (from source)](#option-b--run-from-source) until it does. Check the repo's releases for the Phase 3 tag.                                                                                                                                                                                                                                                  |
 | `supergateway` reports "command not found" / `npx` fails | Node.js isn't installed on the gateway host, or isn't on its PATH. Install Node 20+ and retry. In Docker, make sure the image running the gateway has Node (the official n8n image does, if you run the gateway in the same container/network).                                                                                                                                                                     |
-| Server starts but lists no tools                         | Make sure you ran `pnpm build` (from-source form) so `dist/index.js` exists, and that the supergateway `--stdio` command matches the tables above. Restart the gateway, then re-run the workflow.                                                                                                                                                                                                                   |
+| Server starts but lists no tools                         | Make sure you ran `pnpm build` (from-source form) so `dist/bin.js` exists, and that the supergateway `--stdio` command matches the tables above. Restart the gateway, then re-run the workflow.                                                                                                                                                                                                                     |
 | Moyasar/Bosta tools fail with auth errors                | The env var is missing or wrong in the gateway's environment. Check `MOYASAR_SECRET_KEY` / `BOSTA_API_KEY` are set where the gateway runs (not in the workflow) and restart the gateway. Never paste the key into a node to test — set it on the host.                                                                                                                                                              |
 | Arabic replies look garbled or digits mismatch           | Run customer text through `clean_rtl_text` and `convert_numerals` before using it as a tracking number, amount, or search value — see [Blueprint 1](#workflow-blueprint-1--bosta-shipment-tracking--arabic-cleanup).                                                                                                                                                                                                |
 | Agent calls the wrong tool                               | Tighten the system prompt: name each tool and when to use it, and keep the tool set small per workflow (one MCP Client Tool node per server, only the servers that workflow needs; use **Tools to Include → Selected** to narrow it further).                                                                                                                                                                       |

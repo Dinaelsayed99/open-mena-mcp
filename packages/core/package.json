@@ -13,7 +13,9 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE",
+    "README.md"
   ],
   "repository": {
     "type": "git",
@@ -29,11 +31,18 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "zod": "^3.23.8"
+    "zod": "^3.25.0"
   },
   "devDependencies": {
     "typescript": "^5.5.0",
     "vitest": "^4.1.12",
     "@types/node": "^20.14.0"
+  },
+  "homepage": "https://github.com/Dinaelsayed99/open-mena-mcp/tree/main/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/Dinaelsayed99/open-mena-mcp/issues"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

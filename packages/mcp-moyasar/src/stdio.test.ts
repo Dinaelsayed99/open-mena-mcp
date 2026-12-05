@@ -6,7 +6,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { describe, expect, it } from "vitest";
 
 /** Path of the built entry point, one level up from src/. */
-const distEntry = fileURLToPath(new URL("../dist/index.js", import.meta.url));
+const distEntry = fileURLToPath(new URL("../dist/bin.js", import.meta.url));
 
 /** The built server must exist for a real stdio handshake; skip on a clean checkout. */
 const built = existsSync(distEntry);

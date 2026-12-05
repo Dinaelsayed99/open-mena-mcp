@@ -46,7 +46,7 @@ Put the **full** secret key in `MOYASAR_SECRET_KEY`, not the key ID that stays v
 ```bash
 pnpm install
 pnpm build
-MOYASAR_SECRET_KEY=sk_test_... node packages/mcp-moyasar/dist/index.js
+MOYASAR_SECRET_KEY=sk_test_... node packages/mcp-moyasar/dist/bin.js
 ```
 
 Claude Desktop config:
@@ -56,7 +56,7 @@ Claude Desktop config:
   "mcpServers": {
     "moyasar": {
       "command": "node",
-      "args": ["/absolute/path/to/open-mena-mcp/packages/mcp-moyasar/dist/index.js"],
+      "args": ["/absolute/path/to/open-mena-mcp/packages/mcp-moyasar/dist/bin.js"],
       "env": { "MOYASAR_SECRET_KEY": "sk_test_..." }
     }
   }
@@ -74,7 +74,7 @@ pnpm --filter @open-mena-mcp/moyasar lint
 pnpm --filter @open-mena-mcp/moyasar test
 ```
 
-Tests are vitest with an injected fetch mock. **Zero live network calls**: URL construction, Basic auth headers, request bodies, error-type mapping, the rate limiter and all five handlers run against recorded response shapes. `src/stdio.test.ts` additionally spawns the built `dist/index.js` and performs a real `initialize` + `tools/list` handshake over stdio (it skips when `dist/` has not been built, and it only lists tools, so it never calls the API).
+Tests are vitest with an injected fetch mock. **Zero live network calls**: URL construction, Basic auth headers, request bodies, error-type mapping, the rate limiter and all five handlers run against recorded response shapes. `src/stdio.test.ts` additionally spawns the built `dist/bin.js` and performs a real `initialize` + `tools/list` handshake over stdio (it skips when `dist/` has not been built, and it only lists tools, so it never calls the API).
 
 ## API behaviour relied on
 
