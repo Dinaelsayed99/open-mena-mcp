@@ -1,6 +1,7 @@
 {
   "name": "@open-mena-mcp/moyasar",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.Dinaelsayed99/moyasar",
   "description": "MCP server for the Moyasar API: payments and invoices (read, plus invoice creation as an explicit write action).",
   "license": "MIT",
   "type": "module",

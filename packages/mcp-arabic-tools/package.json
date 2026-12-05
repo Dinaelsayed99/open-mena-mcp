@@ -1,6 +1,7 @@
 {
   "name": "@open-mena-mcp/arabic-tools",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.Dinaelsayed99/arabic-tools",
   "description": "Zero-auth MCP server for Arabic text utilities: normalization, diacritics, numeral systems, Hijri dates and RTL cleanup.",
   "license": "MIT",
   "type": "module",

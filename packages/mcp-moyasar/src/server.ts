@@ -281,7 +281,7 @@ const WRITE_ACTION = {
 export function createServer(client: MoyasarClient = new MoyasarClient()): McpServer {
   const server = new McpServer({
     name: "@open-mena-mcp/moyasar",
-    version: "0.1.0",
+    version: "0.1.1",
   });
 
   server.registerTool(

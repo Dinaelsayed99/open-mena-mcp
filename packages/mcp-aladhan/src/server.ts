@@ -178,7 +178,7 @@ const READ_ONLY = { readOnlyHint: true, idempotentHint: true, openWorldHint: tru
 export function createServer(client: AladhanClient = new AladhanClient()): McpServer {
   const server = new McpServer({
     name: "@open-mena-mcp/aladhan",
-    version: "0.1.0",
+    version: "0.1.1",
   });
 
   server.registerTool(

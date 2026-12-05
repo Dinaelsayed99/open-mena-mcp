@@ -1,6 +1,7 @@
 {
   "name": "@open-mena-mcp/aladhan",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.Dinaelsayed99/aladhan",
   "description": "MCP server for the AlAdhan API: prayer times, Hijri date conversion and Qibla direction.",
   "license": "MIT",
   "type": "module",

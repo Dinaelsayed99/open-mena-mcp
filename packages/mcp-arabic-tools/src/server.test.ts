@@ -55,7 +55,7 @@ async function withClient(run: (client: Client) => Promise<void>): Promise<void>
 describe(`${SERVER_NAME} over MCP`, () => {
   it("identifies itself with the package name and version", () => {
     expect(SERVER_NAME).toBe("@open-mena-mcp/arabic-tools");
-    expect(SERVER_VERSION).toBe("0.1.0");
+    expect(SERVER_VERSION).toBe("0.1.1");
   });
 
   it("lists the five tools with descriptions on every input field", async () => {

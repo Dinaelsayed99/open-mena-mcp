@@ -25,7 +25,7 @@ import {
 import { defineTool } from "./toolkit.js";
 
 export const SERVER_NAME = "@open-mena-mcp/bosta";
-export const SERVER_VERSION = "0.1.0";
+export const SERVER_VERSION = "0.1.1";
 
 export const SERVER_INSTRUCTIONS =
   "Bosta (Egyptian shipping) read tools: track_delivery looks up one delivery by tracking " +

@@ -1,6 +1,7 @@
 {
   "name": "@open-mena-mcp/bosta",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.Dinaelsayed99/bosta",
   "description": "MCP server for the Bosta v2 logistics API: track a delivery, search deliveries, list pickup locations and estimate shipping fees.",
   "license": "MIT",
   "type": "module",
