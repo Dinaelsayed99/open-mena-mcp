@@ -270,6 +270,14 @@ export async function createInvoice(
   return client.post("/invoices", body);
 }
 
+const READ_ONLY = { readOnlyHint: true, idempotentHint: true, openWorldHint: true } as const;
+const WRITE_ACTION = {
+  readOnlyHint: false,
+  destructiveHint: false,
+  idempotentHint: false,
+  openWorldHint: true,
+} as const;
+
 export function createServer(client: MoyasarClient = new MoyasarClient()): McpServer {
   const server = new McpServer({
     name: "@open-mena-mcp/moyasar",
@@ -283,6 +291,7 @@ export function createServer(client: MoyasarClient = new MoyasarClient()): McpSe
       description:
         "Read-only. Fetch one Moyasar payment by its UUID (GET /payments/{id}): status, amount, fee, refunded and captured amounts, currency, source details, invoice id and metadata. Requires MOYASAR_SECRET_KEY.",
       inputSchema: FetchPaymentInputSchema.shape,
+      annotations: READ_ONLY,
     },
     wrapTool((input: FetchPaymentInput) => fetchPayment(client, input)),
   );
@@ -294,6 +303,7 @@ export function createServer(client: MoyasarClient = new MoyasarClient()): McpSe
       description:
         "Read-only. List payments on the Moyasar account, newest first (GET /payments), with the documented filters: page, id, status, created/updated date ranges, metadata key, card last digits and receipt number. Returns { payments, meta } with pagination info. Requires MOYASAR_SECRET_KEY.",
       inputSchema: ListPaymentsInputSchema.shape,
+      annotations: READ_ONLY,
     },
     wrapTool((input: ListPaymentsInput) => listPayments(client, input)),
   );
@@ -305,6 +315,7 @@ export function createServer(client: MoyasarClient = new MoyasarClient()): McpSe
       description:
         "Read-only. Fetch one Moyasar invoice by its UUID (GET /invoices/{id}): status, amount, description, the hosted payment url, expiry and the payments made against it. Requires MOYASAR_SECRET_KEY.",
       inputSchema: FetchInvoiceInputSchema.shape,
+      annotations: READ_ONLY,
     },
     wrapTool((input: FetchInvoiceInput) => fetchInvoice(client, input)),
   );
@@ -316,6 +327,7 @@ export function createServer(client: MoyasarClient = new MoyasarClient()): McpSe
       description:
         "Read-only. List invoices on the Moyasar account, newest first (GET /invoices), with the documented filters: page, id, status, created date range and metadata key. Returns { invoices, meta } with pagination info. Requires MOYASAR_SECRET_KEY.",
       inputSchema: ListInvoicesInputSchema.shape,
+      annotations: READ_ONLY,
     },
     wrapTool((input: ListInvoicesInput) => listInvoices(client, input)),
   );
@@ -327,6 +339,7 @@ export function createServer(client: MoyasarClient = new MoyasarClient()): McpSe
       description:
         "WRITE ACTION: creates a real invoice on your Moyasar account (POST /invoices) and returns a hosted payment URL that a payer can use to pay it. This is not a draft or a preview and this server cannot delete the invoice afterwards; at most it can be cancelled from the Moyasar dashboard. It bills the payer the given amount and can send them an SMS if `phone` is set. Only call it when the user has explicitly asked to create an invoice, and confirm the amount, currency and description first. Whether real money moves depends on the key: an sk_test_ key uses the sandbox, an sk_live_ key is a live charge. Requires MOYASAR_SECRET_KEY.",
       inputSchema: CreateInvoiceInputSchema.shape,
+      annotations: WRITE_ACTION,
     },
     wrapTool((input: CreateInvoiceInput) => createInvoice(client, input)),
   );

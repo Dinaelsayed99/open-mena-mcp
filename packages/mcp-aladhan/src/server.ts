@@ -173,6 +173,8 @@ export async function getQiblaDirection(
   return client.get("/qibla/" + String(input.latitude) + "/" + String(input.longitude));
 }
 
+const READ_ONLY = { readOnlyHint: true, idempotentHint: true, openWorldHint: true } as const;
+
 export function createServer(client: AladhanClient = new AladhanClient()): McpServer {
   const server = new McpServer({
     name: "@open-mena-mcp/aladhan",
@@ -186,6 +188,7 @@ export function createServer(client: AladhanClient = new AladhanClient()): McpSe
       description:
         "Get all daily prayer times for a city and country from the AlAdhan API (GET /timingsByCity/{date}). Returns timings, Hijri and Gregorian dates and calculation metadata.",
       inputSchema: GetPrayerTimesByCityInputSchema.shape,
+      annotations: READ_ONLY,
     },
     wrapTool((input: GetPrayerTimesByCityInput) => getPrayerTimesByCity(client, input)),
   );
@@ -197,6 +200,7 @@ export function createServer(client: AladhanClient = new AladhanClient()): McpSe
       description:
         "Get all daily prayer times for a latitude/longitude pair from the AlAdhan API (GET /timings/{date}). Returns timings, Hijri and Gregorian dates and calculation metadata.",
       inputSchema: GetPrayerTimesByCoordsInputSchema.shape,
+      annotations: READ_ONLY,
     },
     wrapTool((input: GetPrayerTimesByCoordsInput) => getPrayerTimesByCoords(client, input)),
   );
@@ -208,6 +212,7 @@ export function createServer(client: AladhanClient = new AladhanClient()): McpSe
       description:
         "Convert a date between the Gregorian and Hijri calendars using the AlAdhan API (GET /gToH/{date} and GET /hToG/{date}). Returns both calendar representations of the date.",
       inputSchema: ConvertDateInputSchema.shape,
+      annotations: READ_ONLY,
     },
     wrapTool((input: ConvertDateInput) => convertDateHijriGregorian(client, input)),
   );
@@ -219,6 +224,7 @@ export function createServer(client: AladhanClient = new AladhanClient()): McpSe
       description:
         "Get the Qibla direction in degrees clockwise from true north for a latitude/longitude pair (GET /qibla/{latitude}/{longitude}).",
       inputSchema: GetQiblaDirectionInputSchema.shape,
+      annotations: READ_ONLY,
     },
     wrapTool((input: GetQiblaDirectionInput) => getQiblaDirection(client, input)),
   );
