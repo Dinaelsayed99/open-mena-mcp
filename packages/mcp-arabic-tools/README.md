@@ -96,6 +96,8 @@ Fix punctuation spacing in a chat message:
 
 ## Run it
 
+First run: the first `npx` run downloads about 93 dependencies and can take a little while; later runs start instantly.
+
 ### Claude Desktop
 
 Add this to `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`, Windows: `%APPDATA%\Claude\claude_desktop_config.json`), then restart Claude Desktop:

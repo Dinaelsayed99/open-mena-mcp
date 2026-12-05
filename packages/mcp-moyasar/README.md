@@ -43,6 +43,8 @@ Put the **full** secret key in `MOYASAR_SECRET_KEY`, not the key ID that stays v
 
 ## Run
 
+First run: the first `npx` run downloads about 93 dependencies and can take a little while; later runs start instantly.
+
 ```bash
 pnpm install
 pnpm build

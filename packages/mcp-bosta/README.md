@@ -34,6 +34,8 @@ Responses are returned as Bosta sends them: the `{ success, message, data }` env
 
 ## Run it
 
+First run: the first `npx` run downloads about 93 dependencies and can take a little while; later runs start instantly.
+
 ### Claude Desktop
 
 ```json

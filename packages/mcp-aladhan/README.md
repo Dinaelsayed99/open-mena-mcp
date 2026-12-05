@@ -27,6 +27,8 @@ Shapes relied on (all confirmed live against the API on 2026-12-05):
 
 ## Run
 
+First run: the first `npx` run downloads about 93 dependencies and can take a little while; later runs start instantly.
+
 ```bash
 pnpm install
 pnpm build
