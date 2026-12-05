@@ -42,10 +42,10 @@ flowchart TD
     subgraph mono["open-mena-mcp (pnpm workspaces)"]
         CORE["packages/core\n@open-mena-mcp/core\nerrors · rate-limiter · logger · Zod helpers"]
         CLI["packages/cli\n@open-mena-mcp/cli\npnpm new-server scaffolder"]
-        AT["packages/arabic-tools\n@open-mena-mcp/arabic-tools\n(Phase 2 — coming soon)"]
-        AL["packages/aladhan\n@open-mena-mcp/aladhan\n(Phase 2 — coming soon)"]
-        MO["packages/moyasar\n@open-mena-mcp/moyasar\n(Phase 3 — coming soon)"]
-        BO["packages/bosta\n@open-mena-mcp/bosta\n(Phase 3 — coming soon)"]
+        AT["packages/mcp-arabic-tools\n@open-mena-mcp/arabic-tools\n(Phase 2 — active)"]
+        AL["packages/mcp-aladhan\n@open-mena-mcp/aladhan\n(Phase 2 — active)"]
+        MO["packages/mcp-moyasar\n@open-mena-mcp/moyasar\n(Phase 3 — coming soon)"]
+        BO["packages/mcp-bosta\n@open-mena-mcp/bosta\n(Phase 3 — coming soon)"]
     end
     CD --> CORE
     CC --> CORE
@@ -64,16 +64,16 @@ All servers share `packages/core` for error handling, rate limiting, structured 
 
 ## Packages
 
-| Package                       | Status                | Description                                                                          |
-| ----------------------------- | --------------------- | ------------------------------------------------------------------------------------ |
-| `@open-mena-mcp/core`         | Phase 1               | Shared MCP error handling, rate limiter, structured logger, Zod helpers + unit tests |
-| `@open-mena-mcp/cli`          | Phase 1               | `pnpm new-server <name>` interactive scaffolder                                      |
-| `@open-mena-mcp/arabic-tools` | Phase 2 — coming soon | Arabic utilities (zero-auth)                                                         |
-| `@open-mena-mcp/aladhan`      | Phase 2 — coming soon | Prayer times via verified public REST API (zero-auth)                                |
-| `@open-mena-mcp/moyasar`      | Phase 3 — coming soon | Payments (Moyasar API, HTTP Basic Auth)                                              |
-| `@open-mena-mcp/bosta`        | Phase 3 — coming soon | Logistics (Bosta API, API Key auth)                                                  |
+| Package                       | Status                | Description                                                                                                                 |
+| ----------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `@open-mena-mcp/core`         | Phase 1               | Shared MCP error handling, rate limiter, structured logger, Zod helpers + unit tests                                        |
+| `@open-mena-mcp/cli`          | Phase 1               | `pnpm new-server <name>` interactive scaffolder                                                                             |
+| `@open-mena-mcp/arabic-tools` | **Phase 2 — active**  | Arabic utilities (zero-auth): normalize Arabic, strip diacritics, convert numerals, Hijri ↔ Gregorian dates, clean RTL text |
+| `@open-mena-mcp/aladhan`      | **Phase 2 — active**  | Prayer times via verified public REST API (zero-auth): times by city/coords, Hijri ↔ Gregorian conversion, Qibla direction  |
+| `@open-mena-mcp/moyasar`      | Phase 3 — coming soon | Payments (Moyasar API, HTTP Basic Auth)                                                                                     |
+| `@open-mena-mcp/bosta`        | Phase 3 — coming soon | Logistics (Bosta API, API Key auth)                                                                                         |
 
-> **Note:** Phase 2 and Phase 3 servers are not published on npm yet. They are marked "coming soon" until their Phase lands. Do not install them yet — see the [Roadmap](#roadmap).
+> **Note:** Phase 3 servers are not published on npm yet. They are marked "coming soon" until their Phase lands. Do not install them yet — see the [Roadmap](#roadmap). Phase 2 servers are approved and land in the repo under `packages/mcp-arabic-tools` and `packages/mcp-aladhan` with the Phase 2 integration; the `npx` install form below works once they are published to npm with the Phase 2 release (npm publish needs Gate 2 human approval) — until then, run them from source as shown in [docs/claude-desktop-setup.md](docs/claude-desktop-setup.md).
 
 ## Prerequisites
 
@@ -103,9 +103,9 @@ Useful commands (run from the repo root):
 
 ## Quickstart — Claude Desktop (1 minute)
 
-> **Phase 2 servers are coming soon.** The snippet below shows the intended setup for `@open-mena-mcp/arabic-tools` once it is published. Until then, run it from source as shown in the local-dev form below it.
+Full step-by-step guide, including troubleshooting: [docs/claude-desktop-setup.md](docs/claude-desktop-setup.md).
 
-**Published form (Phase 2, coming soon):**
+**Published form (Phase 2 — active):**
 
 ```json
 {
@@ -113,6 +113,10 @@ Useful commands (run from the repo root):
     "arabic-tools": {
       "command": "npx",
       "args": ["-y", "@open-mena-mcp/arabic-tools"]
+    },
+    "aladhan": {
+      "command": "npx",
+      "args": ["-y", "@open-mena-mcp/aladhan"]
     }
   }
 }
@@ -120,14 +124,18 @@ Useful commands (run from the repo root):
 
 Add this to your Claude Desktop config (`claude_desktop_config.json`), restart Claude Desktop, and the tools appear in your chat.
 
-**Local-dev form (works today, from the repo root):**
+**Local-dev / from-source form (works before the npm publish lands, from a checkout that includes the Phase 2 packages):**
 
 ```json
 {
   "mcpServers": {
     "arabic-tools": {
       "command": "node",
-      "args": ["/absolute/path/to/open-mena-mcp/packages/arabic-tools/dist/index.js"]
+      "args": ["/absolute/path/to/open-mena-mcp/packages/mcp-arabic-tools/dist/index.js"]
+    },
+    "aladhan": {
+      "command": "node",
+      "args": ["/absolute/path/to/open-mena-mcp/packages/mcp-aladhan/dist/index.js"]
     }
   }
 }
@@ -137,17 +145,19 @@ Build first with `pnpm build`, then point the config at the built `dist/index.js
 
 ## Quickstart — Claude Code
 
-Add a server to Claude Code with the MCP command (Phase 2, coming soon — replace with the local-dev path until published):
+Add the Phase 2 servers to Claude Code with the MCP command:
 
 ```bash
-# Published form (Phase 2, coming soon)
+# Published form (Phase 2 — active)
 claude mcp add arabic-tools -- npx -y @open-mena-mcp/arabic-tools
+claude mcp add aladhan -- npx -y @open-mena-mcp/aladhan
 
-# Local-dev form (works today)
-claude mcp add arabic-tools -- node /absolute/path/to/open-mena-mcp/packages/arabic-tools/dist/index.js
+# Local-dev form (works before the npm publish lands)
+claude mcp add arabic-tools -- node /absolute/path/to/open-mena-mcp/packages/mcp-arabic-tools/dist/index.js
+claude mcp add aladhan -- node /absolute/path/to/open-mena-mcp/packages/mcp-aladhan/dist/index.js
 ```
 
-Verify with `claude mcp list`.
+Verify with `claude mcp list`. See [docs/claude-desktop-setup.md](docs/claude-desktop-setup.md) for the full guide.
 
 ## Quickstart — n8n
 
@@ -180,8 +190,8 @@ We welcome contributors — especially first-time ones. The 5-minute guide is in
 
 ## Roadmap
 
-- **Phase 1 — Foundation (active):** monorepo foundation, `packages/core`, `packages/cli` scaffolder, GitHub Actions CI + Release, SECURITY.md, CONTRIBUTING.md, README.md, LICENSE, Issue/PR templates. Gate 1 verification after Phase 1.
-- **Phase 2 — Zero-Auth servers (next):** `@open-mena-mcp/arabic-tools` and `@open-mena-mcp/aladhan` (verified public REST API).
+- **Phase 1 — Foundation (complete):** monorepo foundation, `packages/core`, `packages/cli` scaffolder, GitHub Actions CI + Release, SECURITY.md, CONTRIBUTING.md, README.md, LICENSE, Issue/PR templates. Gate 1 approved 2026-12-05.
+- **Phase 2 — Zero-Auth servers (active):** `@open-mena-mcp/arabic-tools` and `@open-mena-mcp/aladhan` (verified public REST API), plus `docs/claude-desktop-setup.md`.
 - **Phase 3 — Authenticated servers:** `@open-mena-mcp/moyasar` (payments) and `@open-mena-mcp/bosta` (logistics), plus `docs/n8n-integration.md`.
 - **Phase 4 — Community scale:** 25–30 good first issue specs, MCP directory submissions (modelcontextprotocol/servers, awesome-mcp-servers, Smithery, Glama).
 
