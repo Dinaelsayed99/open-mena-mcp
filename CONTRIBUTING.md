@@ -29,7 +29,7 @@ The fastest way to contribute a server:
 pnpm new-server <name>
 
 # 2. Move into the new package and look at what was generated
-cd servers/<name>
+cd packages/<name>
 cat src/index.ts        # stdio server boilerplate on @open-mena-mcp/core
 cat src/tools/*.ts      # Zod schemas on every tool input
 cat test/*.test.ts       # vitest mock test — no live keys
@@ -71,19 +71,19 @@ If you can't verify an endpoint from official docs, say so in the PR — the mai
 - **vitest with mocked HTTP.** Tests must pass in CI with no live keys and no network access. Mock the HTTP layer (see existing server tests for the pattern).
 - **ESLint + Prettier.** Run `pnpm lint` before pushing; the repo is formatted with Prettier, so let it do the work (`pnpm format` if available).
 - **Use `@open-mena-mcp/core`.** Shared error handling, rate limiter, structured logger, and Zod helpers live there — don't reimplement them per server.
-- **Keep it small and readable.** Short functions, descriptive names, comments only where the *why* isn't obvious.
+- **Keep it small and readable.** Short functions, descriptive names, comments only where the _why_ isn't obvious.
 
 ## Commands
 
 Run from the repo root:
 
-| Command | What it does |
-| --- | --- |
-| `pnpm lint` | ESLint across the workspace |
-| `pnpm typecheck` | TypeScript type checking |
-| `pnpm test` | vitest (mocked HTTP) |
-| `pnpm build` | Build all packages |
-| `pnpm new-server <name>` | Scaffold a new MCP server |
+| Command                  | What it does                |
+| ------------------------ | --------------------------- |
+| `pnpm lint`              | ESLint across the workspace |
+| `pnpm typecheck`         | TypeScript type checking    |
+| `pnpm test`              | vitest (mocked HTTP)        |
+| `pnpm build`             | Build all packages          |
+| `pnpm new-server <name>` | Scaffold a new MCP server   |
 
 All four — lint, typecheck, test, build — must pass before your PR can merge. CI runs them on every PR.
 

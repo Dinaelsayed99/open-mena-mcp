@@ -1,4 +1,4 @@
-import { vi, expect } from 'vitest';
+import { vi, expect } from "vitest";
 
 /**
  * Dependency-free HTTP mock utilities for vitest.
@@ -33,23 +33,31 @@ export interface FetchStub {
 }
 
 /** Build a JSON Response with the right headers. */
-export function jsonResponse(body: unknown, status = 200, headers: Record<string, string> = {}): Response {
+export function jsonResponse(
+  body: unknown,
+  status = 200,
+  headers: Record<string, string> = {},
+): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'content-type': 'application/json', ...headers },
+    headers: { "content-type": "application/json", ...headers },
   });
 }
 
 /** Build a plain-text Response (e.g. for error payloads). */
-export function textResponse(body: string, status = 200, headers: Record<string, string> = {}): Response {
+export function textResponse(
+  body: string,
+  status = 200,
+  headers: Record<string, string> = {},
+): Response {
   return new Response(body, {
     status,
-    headers: { 'content-type': 'text/plain', ...headers },
+    headers: { "content-type": "text/plain", ...headers },
   });
 }
 
 /** Build a network-level failure (DNS error, timeout, etc.). */
-export function networkError(message = 'fetch failed'): TypeError {
+export function networkError(message = "fetch failed"): TypeError {
   return new TypeError(message);
 }
 
@@ -60,23 +68,25 @@ export function networkError(message = 'fetch failed'): TypeError {
  */
 export function stubFetch(): FetchStub {
   const calls: RecordedCall[] = [];
-  const queue: Array<Response | ((url: string, init?: RequestInit) => Response | Promise<Response>)> = [];
+  const queue: Array<
+    Response | ((url: string, init?: RequestInit) => Response | Promise<Response>)
+  > = [];
 
   const impl = vi.fn(async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
-    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
     calls.push({ url, init });
     const next = queue.shift();
     if (!next) {
       throw new Error(
         `http-mock: no queued response for ${url}. ` +
-          'Queue one with respondOnce()/respondWith() so tests never touch the live network.',
+          "Queue one with respondOnce()/respondWith() so tests never touch the live network.",
       );
     }
-    if (typeof next === 'function') return next(url, init);
+    if (typeof next === "function") return next(url, init);
     return next;
   });
 
-  vi.stubGlobal('fetch', impl);
+  vi.stubGlobal("fetch", impl);
 
   return {
     calls,
@@ -89,7 +99,10 @@ export function stubFetch(): FetchStub {
       ).toBe(true);
     },
     expectAllAnswered: () => {
-      expect(queue.length, `expected all queued mock responses to be consumed, ${queue.length} left`).toBe(0);
+      expect(
+        queue.length,
+        `expected all queued mock responses to be consumed, ${queue.length} left`,
+      ).toBe(0);
     },
   };
 }

@@ -42,10 +42,10 @@ flowchart TD
     subgraph mono["open-mena-mcp (pnpm workspaces)"]
         CORE["packages/core\n@open-mena-mcp/core\nerrors · rate-limiter · logger · Zod helpers"]
         CLI["packages/cli\n@open-mena-mcp/cli\npnpm new-server scaffolder"]
-        AT["servers/arabic-tools\n@open-mena-mcp/arabic-tools\n(Phase 2 — coming soon)"]
-        AL["servers/aladhan\n@open-mena-mcp/aladhan\n(Phase 2 — coming soon)"]
-        MO["servers/moyasar\n@open-mena-mcp/moyasar\n(Phase 3 — coming soon)"]
-        BO["servers/bosta\n@open-mena-mcp/bosta\n(Phase 3 — coming soon)"]
+        AT["packages/arabic-tools\n@open-mena-mcp/arabic-tools\n(Phase 2 — coming soon)"]
+        AL["packages/aladhan\n@open-mena-mcp/aladhan\n(Phase 2 — coming soon)"]
+        MO["packages/moyasar\n@open-mena-mcp/moyasar\n(Phase 3 — coming soon)"]
+        BO["packages/bosta\n@open-mena-mcp/bosta\n(Phase 3 — coming soon)"]
     end
     CD --> CORE
     CC --> CORE
@@ -64,14 +64,14 @@ All servers share `packages/core` for error handling, rate limiting, structured 
 
 ## Packages
 
-| Package | Status | Description |
-| --- | --- | --- |
-| `@open-mena-mcp/core` | Phase 1 | Shared MCP error handling, rate limiter, structured logger, Zod helpers + unit tests |
-| `@open-mena-mcp/cli` | Phase 1 | `pnpm new-server <name>` interactive scaffolder |
-| `@open-mena-mcp/arabic-tools` | Phase 2 — coming soon | Arabic utilities (zero-auth) |
-| `@open-mena-mcp/aladhan` | Phase 2 — coming soon | Prayer times via verified public REST API (zero-auth) |
-| `@open-mena-mcp/moyasar` | Phase 3 — coming soon | Payments (Moyasar API, HTTP Basic Auth) |
-| `@open-mena-mcp/bosta` | Phase 3 — coming soon | Logistics (Bosta API, API Key auth) |
+| Package                       | Status                | Description                                                                          |
+| ----------------------------- | --------------------- | ------------------------------------------------------------------------------------ |
+| `@open-mena-mcp/core`         | Phase 1               | Shared MCP error handling, rate limiter, structured logger, Zod helpers + unit tests |
+| `@open-mena-mcp/cli`          | Phase 1               | `pnpm new-server <name>` interactive scaffolder                                      |
+| `@open-mena-mcp/arabic-tools` | Phase 2 — coming soon | Arabic utilities (zero-auth)                                                         |
+| `@open-mena-mcp/aladhan`      | Phase 2 — coming soon | Prayer times via verified public REST API (zero-auth)                                |
+| `@open-mena-mcp/moyasar`      | Phase 3 — coming soon | Payments (Moyasar API, HTTP Basic Auth)                                              |
+| `@open-mena-mcp/bosta`        | Phase 3 — coming soon | Logistics (Bosta API, API Key auth)                                                  |
 
 > **Note:** Phase 2 and Phase 3 servers are not published on npm yet. They are marked "coming soon" until their Phase lands. Do not install them yet — see the [Roadmap](#roadmap).
 
@@ -93,13 +93,13 @@ pnpm test
 
 Useful commands (run from the repo root):
 
-| Command | What it does |
-| --- | --- |
-| `pnpm lint` | ESLint across the workspace |
-| `pnpm typecheck` | TypeScript type checking |
-| `pnpm test` | vitest (mocked HTTP — no live keys needed) |
-| `pnpm build` | Build all packages |
-| `pnpm new-server <name>` | Scaffold a new MCP server |
+| Command                  | What it does                               |
+| ------------------------ | ------------------------------------------ |
+| `pnpm lint`              | ESLint across the workspace                |
+| `pnpm typecheck`         | TypeScript type checking                   |
+| `pnpm test`              | vitest (mocked HTTP — no live keys needed) |
+| `pnpm build`             | Build all packages                         |
+| `pnpm new-server <name>` | Scaffold a new MCP server                  |
 
 ## Quickstart — Claude Desktop (1 minute)
 
@@ -127,7 +127,7 @@ Add this to your Claude Desktop config (`claude_desktop_config.json`), restart C
   "mcpServers": {
     "arabic-tools": {
       "command": "node",
-      "args": ["/absolute/path/to/open-mena-mcp/servers/arabic-tools/dist/index.js"]
+      "args": ["/absolute/path/to/open-mena-mcp/packages/arabic-tools/dist/index.js"]
     }
   }
 }
@@ -144,7 +144,7 @@ Add a server to Claude Code with the MCP command (Phase 2, coming soon — repla
 claude mcp add arabic-tools -- npx -y @open-mena-mcp/arabic-tools
 
 # Local-dev form (works today)
-claude mcp add arabic-tools -- node /absolute/path/to/open-mena-mcp/servers/arabic-tools/dist/index.js
+claude mcp add arabic-tools -- node /absolute/path/to/open-mena-mcp/packages/arabic-tools/dist/index.js
 ```
 
 Verify with `claude mcp list`.

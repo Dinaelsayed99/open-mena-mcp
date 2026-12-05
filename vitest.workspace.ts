@@ -1,4 +1,4 @@
-import { defineWorkspace } from 'vitest/config';
+import { defineWorkspace } from "vitest/config";
 
 /**
  * Root vitest workspace for the open-mena-mcp monorepo.
@@ -10,23 +10,23 @@ import { defineWorkspace } from 'vitest/config';
  */
 export default defineWorkspace([
   {
-    extends: './vitest.shared.ts',
+    extends: "./vitest.shared.ts",
     test: {
-      name: 'core',
-      root: './packages/core',
-      include: ['src/**/*.test.ts', 'test/**/*.test.ts'],
+      name: "core",
+      root: "./packages/core",
+      include: ["src/**/*.test.ts", "test/**/*.test.ts"],
     },
   },
   {
-    extends: './vitest.shared.ts',
+    extends: "./vitest.shared.ts",
     test: {
-      name: 'cli',
-      root: './packages/cli',
-      include: ['src/**/*.test.ts', 'test/**/*.test.ts'],
+      name: "cli",
+      root: "./packages/cli",
+      include: ["src/**/*.test.ts", "test/**/*.test.ts"],
     },
   },
   // Future MCP server packages (Phase 2+: arabic-tools, aladhan, moyasar, bosta)
   // are covered by the glob below as soon as they exist; the explicit entries
   // above keep Phase 1 names stable in CI output.
-  'packages/*/vitest.config.{ts,mts}',
+  "packages/*/vitest.config.{ts,mts}",
 ]);

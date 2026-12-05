@@ -39,7 +39,7 @@ export function packageJson(o: ServerTemplateOptions): string {
     devDependencies: {
       "@types/node": "^22.7.4",
       typescript: "^5.6.3",
-      vitest: "^2.1.2",
+      vitest: "^4.1.12",
     },
   };
   return JSON.stringify(manifest, null, 2) + "\n";

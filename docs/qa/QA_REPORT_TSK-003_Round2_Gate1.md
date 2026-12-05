@@ -15,14 +15,14 @@ repository exists yet (Instinct-1 is the sole GitHub integrator per the
 
 ## 1. Gate 1 pipeline results
 
-| Step | Result |
-|---|---|
-| `pnpm install` (fresh, no lockfile) | PASS |
-| `pnpm build` (core + cli, strict TS) | PASS |
-| `pnpm test` | PASS — 24/24 (core 12, cli 12) |
-| `pnpm typecheck` | PASS |
-| `pnpm lint` | **FAIL — 9 errors, all in `packages/core`** (6 auto-fixable) |
-| `pnpm new-server smoke-test --yes` → build + test of generated package | PASS — generated server builds, 4/4 tests pass |
+| Step                                                                   | Result                                                       |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `pnpm install` (fresh, no lockfile)                                    | PASS                                                         |
+| `pnpm build` (core + cli, strict TS)                                   | PASS                                                         |
+| `pnpm test`                                                            | PASS — 24/24 (core 12, cli 12)                               |
+| `pnpm typecheck`                                                       | PASS                                                         |
+| `pnpm lint`                                                            | **FAIL — 9 errors, all in `packages/core`** (6 auto-fixable) |
+| `pnpm new-server smoke-test --yes` → build + test of generated package | PASS — generated server builds, 4/4 tests pass               |
 
 ### Lint failures (all TSK-001's `packages/core`)
 
