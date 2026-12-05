@@ -1,0 +1,43 @@
+{
+  "name": "@open-mena-mcp/arabic-tools",
+  "version": "0.1.0",
+  "description": "Zero-auth MCP server for Arabic text utilities: normalization, diacritics, numeral systems, Hijri dates and RTL cleanup.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "mcp-arabic-tools": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dinaelsayed99/open-mena-mcp.git",
+    "directory": "packages/mcp-arabic-tools"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint src",
+    "test": "vitest run",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@open-mena-mcp/core": "workspace:*",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.4",
+    "typescript": "^5.6.3",
+    "vitest": "^4.1.12"
+  }
+}
