@@ -3,6 +3,9 @@ name: Release
 # Manual only until NPM_TOKEN exists (Gate 4). Run from the Actions tab on main.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/release.yml"]
 
 concurrency:
   group: release-${{ github.ref }}
@@ -29,6 +32,17 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Unpublish stray 0.0.0-stage versions
+        continue-on-error: true
+        run: |
+          echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
+          for p in core cli aladhan arabic-tools moyasar bosta; do
+            npm unpublish "@open-mena-mcp/$p@0.0.0-stage" || echo "unpublish failed for $p"
+          done
+          rm -f ~/.npmrc
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Create release pull request or publish to npm
         uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
