@@ -1,0 +1,29 @@
+{
+  "name": "@open-mena-mcp/cli",
+  "version": "0.1.0",
+  "description": "Interactive scaffolder that generates runnable TypeScript MCP server boilerplate for the open-mena-mcp monorepo.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "new-server": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint src",
+    "test": "vitest run",
+    "new-server": "tsx src/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.4",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.2"
+  }
+}

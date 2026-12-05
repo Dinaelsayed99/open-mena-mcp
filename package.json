@@ -1,34 +1,39 @@
 {
   "name": "open-mena-mcp",
-  "private": true,
-  "type": "module",
   "version": "0.0.0",
-  "description": "Open-source monorepo of MCP servers for Arabic utilities and MENA services",
+  "private": true,
+  "description": "Monorepo of Model Context Protocol (MCP) servers for Arabic language utilities and MENA ecosystem services.",
   "license": "MIT",
-  "packageManager": "pnpm@10.0.0",
+  "type": "module",
+  "packageManager": "pnpm@10.14.0",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "build": "pnpm -r build",
-    "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "lint": "eslint .",
+    "typecheck": "pnpm -r typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "new-server": "pnpm --filter @open-mena-mcp/cli run new-server",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.27.0",
-    "@eslint/js": "^9.0.0",
-    "eslint": "^9.0.0",
+    "@changesets/cli": "^2.27.9",
+    "@eslint/js": "^9.12.0",
+    "@types/node": "^22.7.4",
+    "eslint": "^9.12.0",
     "eslint-config-prettier": "^9.1.0",
-    "prettier": "^3.3.0",
-    "typescript": "^5.5.0",
-    "typescript-eslint": "^8.0.0",
-    "vitest": "^2.1.0",
-    "@types/node": "^20.14.0"
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.8.1"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   }
 }
