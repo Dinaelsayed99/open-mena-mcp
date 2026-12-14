@@ -29,8 +29,8 @@ It exists because most MCP servers target US/EU services. MENA developers, busin
 
 | Server                        | Tools | Auth               | What it does                                                                                      |
 | ----------------------------- | ----- | ------------------ | ------------------------------------------------------------------------------------------------- |
-| `@open-mena-mcp/arabic-tools` | 5     | None               | Normalize Arabic, strip diacritics, convert numerals, Hijri ↔ Gregorian dates, clean RTL text     |
-| `@open-mena-mcp/aladhan`      | 4     | None               | Prayer times by city or coordinates, Hijri ↔ Gregorian conversion, Qibla direction                |
+| `@open-mena-mcp/arabic-tools` | 5     | None               | Normalize Arabic, strip diacritics, convert numerals, Hijri ↔ Gregorian dates, clean RTL text    |
+| `@open-mena-mcp/aladhan`      | 4     | None               | Prayer times by city or coordinates, Hijri ↔ Gregorian conversion, Qibla direction               |
 | `@open-mena-mcp/moyasar`      | 5     | Moyasar secret key | Fetch/list payments and invoices, create invoices (Moyasar API)                                   |
 | `@open-mena-mcp/bosta`        | 4     | Bosta API key      | Track deliveries, search deliveries, list pickup locations, estimate delivery pricing (Bosta API) |
 
