@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.Dinaelsayed99/arabic-tools",
+  "description": "Zero-auth MCP server for Arabic text utilities: normalization, diacritics, numerals, Hijri dates, RT",
+  "repository": {
+    "url": "https://github.com/Dinaelsayed99/open-mena-mcp",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@open-mena-mcp/arabic-tools",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
