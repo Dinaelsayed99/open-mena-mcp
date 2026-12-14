@@ -1,6 +1,6 @@
 # Contributing to open-mena-mcp
 
-Welcome! This guide gets you from zero to a merged pull request in about 5 minutes of reading. We especially welcome first-time contributors — Phase 4 ships 25–30 `good first issue` specs for exactly that.
+Welcome! This guide gets you from zero to a merged pull request in about 5 minutes of reading. We especially welcome first-time contributors — Wave 1 ships 12 `good first issue` specs for exactly that.
 
 ## Quick setup
 
@@ -108,7 +108,11 @@ Pick the affected package(s), choose the bump type (`patch` for fixes, `minor` f
 
 ## Good first issues (Phase 4)
 
-Phase 4 publishes 25–30 `good first issue` specs covering services like Paymob, Salla, Zid, Aramex, and Fawry. Each spec includes the official docs link, the auth method, and the proposed read-first tools — so you can start implementing without guessing. If a service you want isn't listed, open a **New MENA MCP server** issue with the proposal template and a maintainer will triage it.
+Wave 1 has 12 open `good first issue` specs: 8 new MENA servers (Tap Payments, Tabby, MyFatoorah, Salla, Zid, Al Quran Cloud, Bahrain Open Data, Qatar Open Data) and 4 enhancements/docs tasks. Each spec includes the official docs link, the auth method, and the proposed read-first tools — so you can start implementing without guessing. If a service you want isn't listed, open a **New MENA MCP server** issue with the proposal template and a maintainer will triage it.
+
+## Maintainer response commitment
+
+We aim to respond to every issue and pull request within 48 hours, and to merge or give clear feedback on first-time contributor PRs within days. Questions are welcome in [GitHub Discussions](https://github.com/Dinaelsayed99/open-mena-mcp/discussions) and on the relevant issue.
 
 ## Code of conduct
 
