@@ -1,5 +1,7 @@
 # open-mena-mcp
 
+[English](README.md) · [العربية](README.ar.md)
+
 > A production-grade open-source monorepo of MCP servers for Arabic utilities and MENA ecosystem services — built for Claude Desktop, Claude Code, and n8n.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -8,6 +10,14 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6.svg)](https://www.typescriptlang.org)
 [![Node](https://img.shields.io/badge/Node-20+-339933.svg)](https://nodejs.org)
 [![CI](https://github.com/Dinaelsayed99/open-mena-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Dinaelsayed99/open-mena-mcp/actions/workflows/ci.yml)
+[![npm arabic-tools](https://img.shields.io/npm/v/@open-mena-mcp/arabic-tools?label=arabic-tools)](https://www.npmjs.com/package/@open-mena-mcp/arabic-tools)
+[![npm downloads arabic-tools](https://img.shields.io/npm/dm/@open-mena-mcp/arabic-tools)](https://www.npmjs.com/package/@open-mena-mcp/arabic-tools)
+[![npm aladhan](https://img.shields.io/npm/v/@open-mena-mcp/aladhan?label=aladhan)](https://www.npmjs.com/package/@open-mena-mcp/aladhan)
+[![npm downloads aladhan](https://img.shields.io/npm/dm/@open-mena-mcp/aladhan)](https://www.npmjs.com/package/@open-mena-mcp/aladhan)
+[![npm moyasar](https://img.shields.io/npm/v/@open-mena-mcp/moyasar?label=moyasar)](https://www.npmjs.com/package/@open-mena-mcp/moyasar)
+[![npm downloads moyasar](https://img.shields.io/npm/dm/@open-mena-mcp/moyasar)](https://www.npmjs.com/package/@open-mena-mcp/moyasar)
+[![npm bosta](https://img.shields.io/npm/v/@open-mena-mcp/bosta?label=bosta)](https://www.npmjs.com/package/@open-mena-mcp/bosta)
+[![npm downloads bosta](https://img.shields.io/npm/dm/@open-mena-mcp/bosta)](https://www.npmjs.com/package/@open-mena-mcp/bosta)
 
 ## What is this?
 
@@ -82,7 +92,7 @@ All servers share `packages/core` for error handling, rate limiting, structured 
 | `@open-mena-mcp/moyasar`      | **Active** | Payments (Moyasar API, HTTP Basic Auth): `fetch_payment`, `list_payments`, `fetch_invoice`, `list_invoices`, `create_invoice` (write action — see below)               |
 | `@open-mena-mcp/bosta`        | **Active** | Logistics (Bosta API, API Key auth): `track_delivery`, `list_deliveries`, `list_pickup_locations`, `calculate_delivery_pricing`                                        |
 
-> **npm publish status:** All four servers are approved (Gate 3). The Phase 3 merge to main is queued (TSK-013); the `npx` install form below works once the packages are published to npm — publication is held until Gate 4 human approval. Until then, run them from source as shown in [docs/claude-desktop-setup.md](docs/claude-desktop-setup.md).
+> **Published on npm:** all six `@open-mena-mcp/*` packages are live. Install any server with `npx -y @open-mena-mcp/<server>` — no clone needed. Running from source is covered in [docs/claude-desktop-setup.md](docs/claude-desktop-setup.md).
 
 ### `@open-mena-mcp/moyasar` — payments
 
@@ -124,7 +134,7 @@ Useful commands (run from the repo root):
 
 Full step-by-step guide, including troubleshooting: [docs/claude-desktop-setup.md](docs/claude-desktop-setup.md).
 
-**Published form (works once the packages are on npm — Gate 4):**
+**Install from npm (recommended):**
 
 ```json
 {
@@ -195,7 +205,7 @@ Build first with `pnpm build`, then point the config at the built `dist/bin.js` 
 Add the servers to Claude Code with the MCP command:
 
 ```bash
-# Published form (works once the packages are on npm — Gate 4)
+# Install from npm
 claude mcp add arabic-tools -- npx -y @open-mena-mcp/arabic-tools
 claude mcp add aladhan -- npx -y @open-mena-mcp/aladhan
 claude mcp add moyasar -e MOYASAR_SECRET_KEY=sk_test_... -- npx -y @open-mena-mcp/moyasar
@@ -256,7 +266,7 @@ We welcome contributors — especially first-time ones. The 5-minute guide is in
 
 - **Phase 1 — Foundation (complete):** monorepo foundation, `packages/core`, `packages/cli` scaffolder, GitHub Actions CI + Release, SECURITY.md, CONTRIBUTING.md, README.md, LICENSE, Issue/PR templates. Gate 1 approved 2026-12-05.
 - **Phase 2 — Zero-Auth servers (complete):** `@open-mena-mcp/arabic-tools` (5 tools, 58 tests) and `@open-mena-mcp/aladhan` (4 tools, 16 tests), plus `docs/claude-desktop-setup.md`. Merged to main, CI green.
-- **Phase 3 — Authenticated servers (complete, approved):** `@open-mena-mcp/moyasar` (5 tools, 27 tests) and `@open-mena-mcp/bosta` (4 tools, 32 tests), plus `docs/n8n-integration.md`. Gate 3 approved 2026-12-05; merge to main queued (TSK-013).
+- **Phase 3 — Authenticated servers (complete, approved):** `@open-mena-mcp/moyasar` (5 tools, 27 tests) and `@open-mena-mcp/bosta` (4 tools, 32 tests), plus `docs/n8n-integration.md`. Published to npm as 0.1.x.
 - **Phase 4 — Community scale (in progress):** 0.1.x published to npm, 12 Wave 1 good first issues open, MCP directory submissions (MCP Registry, awesome-mcp-servers, Smithery, Glama) next.
 
 ## Security
