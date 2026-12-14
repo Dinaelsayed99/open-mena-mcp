@@ -39,5 +39,16 @@
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "arabic",
+    "mena",
+    "claude",
+    "ai-tools",
+    "scaffolder",
+    "generator"
+  ]
 }
