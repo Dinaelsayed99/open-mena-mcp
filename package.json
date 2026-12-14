@@ -36,5 +36,19 @@
     "onlyBuiltDependencies": [
       "esbuild"
     ]
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "arabic",
+    "mena",
+    "claude",
+    "ai-tools"
+  ],
+  "homepage": "https://github.com/Dinaelsayed99/open-mena-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dinaelsayed99/open-mena-mcp.git"
   }
 }
