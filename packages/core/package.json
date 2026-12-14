@@ -44,5 +44,16 @@
   },
   "engines": {
     "node": ">=20"
-  }
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "arabic",
+    "mena",
+    "claude",
+    "ai-tools",
+    "shared",
+    "utilities"
+  ]
 }
