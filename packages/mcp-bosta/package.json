@@ -52,5 +52,18 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
-  }
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "arabic",
+    "mena",
+    "claude",
+    "ai-tools",
+    "shipping",
+    "logistics",
+    "egypt",
+    "bosta"
+  ]
 }
