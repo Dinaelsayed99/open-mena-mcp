@@ -94,6 +94,10 @@ All servers share `packages/core` for error handling, rate limiting, structured 
 
 > **Published on npm:** all six `@open-mena-mcp/*` packages are live. Install any server with `npx -y @open-mena-mcp/<server>` — no clone needed. Running from source is covered in [docs/claude-desktop-setup.md](docs/claude-desktop-setup.md).
 
+### Recommended: official Islamic content
+
+For Qur'an translations, hadith, and Islamic material, we recommend the official Islamic Content developer portal rather than duplicating their server here: [dev.islamiccontent.org](https://dev.islamiccontent.org/). Content comes from IslamHouse.com, QuranEnc.com, and HadeethEnc.com. Where a text itself is shown, keep its source attribution with it: "Source: QuranEnc.com" with the translation name and version, "Source: HadeethEnc.com" with each hadith, and a link to the material's page for IslamHouse.com content. Texts are shown exactly as published and remain free for the user.
+
 ### `@open-mena-mcp/moyasar` — payments
 
 Wraps the [Moyasar API](https://docs.moyasar.com/api/api-introduction) (`https://api.moyasar.com/v1`, HTTP Basic Auth with your secret key as username and an empty password). Set `MOYASAR_SECRET_KEY` in your environment — the server starts without it, but tool calls fail with `AUTH_MISSING` until it is set. Never commit the key.

@@ -46,6 +46,10 @@ pnpm build
 pnpm test
 ```
 
+## موصى به: المحتوى الإسلامي الرسمي
+
+لترجمات القرآن والحديث والمواد الإسلامية، نوصي ببوابة المطوّرين الرسمية للمحتوى الإسلامي بدلاً من تكرار السيرفر الرسمي هنا: [dev.islamiccontent.org](https://dev.islamiccontent.org/). المحتوى من IslamHouse.com وQuranEnc.com وHadeethEnc.com. وعند عرض أي نص، يُبقى نسب المصدر معه: "Source: QuranEnc.com" مع اسم الترجمة ورقم إصدارها، و"Source: HadeethEnc.com" مع كل حديث، ورابط صفحة المادة لمحتوى IslamHouse.com. تُعرض النصوص كما نُشرت تماماً وتبقى مجانية للمستخدم.
+
 ## المساهمة
 
 نرحب بالمساهمين، خاصة لأول مرة. توجد 12 مهمة `good first issue` جاهزة في Wave 1: سيرفرات جديدة (Tap Payments, Tabby, MyFatoorah, Salla, Zid, Al Quran Cloud, Bahrain Open Data, Qatar Open Data) و4 مهام تحسين وتوثيق. راجع [CONTRIBUTING.md](CONTRIBUTING.md) للبدء في 5 دقائق، أو شغّل `pnpm new-server <name>` لتوليد سيرفر جديد.
