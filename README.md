@@ -1,4 +1,3 @@
-<!-- DRAFT for owner approval — do not publish as-is until install smoke test passes. -->
 # open-mena-mcp
 
 [English](README.md) · [العربية](README.ar.md)
