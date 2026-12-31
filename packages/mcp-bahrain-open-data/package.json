@@ -1,0 +1,66 @@
+{
+  "name": "@open-mena-mcp/bahrain-open-data",
+  "version": "0.1.0",
+  "mcpName": "io.github.Dinaelsayed99/bahrain-open-data",
+  "description": "Read public datasets, metadata, records and bounded exports from Bahrain’s Open Data Portal.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "mcp-bahrain-open-data": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint src",
+    "test": "vitest run",
+    "start": "node dist/bin.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@open-mena-mcp/core": "workspace:*",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.4",
+    "typescript": "^5.6.3",
+    "vitest": "^4.1.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dinaelsayed99/open-mena-mcp.git",
+    "directory": "packages/mcp-bahrain-open-data"
+  },
+  "homepage": "https://github.com/Dinaelsayed99/open-mena-mcp/tree/main/packages/mcp-bahrain-open-data#readme",
+  "bugs": {
+    "url": "https://github.com/Dinaelsayed99/open-mena-mcp/issues"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "arabic",
+    "mena",
+    "bahrain",
+    "open-data",
+    "opendatasoft"
+  ]
+}

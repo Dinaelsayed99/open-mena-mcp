@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.Dinaelsayed99/bahrain-open-data",
+  "description": "Read public datasets, metadata, records and bounded exports from Bahrain’s Open Data Portal.",
+  "repository": {
+    "url": "https://github.com/Dinaelsayed99/open-mena-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@open-mena-mcp/bahrain-open-data",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
